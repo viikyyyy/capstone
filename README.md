@@ -12,7 +12,7 @@ LifeGuard B'UP permite digitalizar, administrar y auditar el ciclo de vida de la
 ### **¿A quién va dirigido?**
 Está diseñado para cuatro perfiles operativos dentro de una institución de salud:
 * **Médicos:** Creación y consulta de fichas clínicas y carga de exámenes/adjuntos.
-* **Administrativos:** Gestión de registros de pacientes y operación administrativa.
+* **Administrativos:** Gestión de registros de pacientes y  administrativos.
 * **Pacientes:** Consulta de su propio historial clínico y descarga segura de documentos.
 * **Auditores:** Supervisión de trazabilidad mediante registros de actividad inalterables.
 
