@@ -1,0 +1,409 @@
+/* login_pac.css · Hospital Aquiles Miro · LifeGuard B'UP */
+
+/* ===== Botón Volver ===== */
+.opt-volver {
+  position: fixed;
+  top: 16px;
+  left: 16px;
+  z-index: 1000;
+
+  /* Estilos de presentación estándar */
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  font-size: 14px;
+  background-color: #ffffff;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  cursor: pointer;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+  transition: background-color 0.2s, transform 0.1s;
+}
+
+.opt-volver:hover {
+  background-color: #f0f0f0;
+}
+
+.opt-volver:active {
+  transform: scale(0.98);
+}
+
+/* Estilos del icono SVG */
+.opt-volver .ic svg {
+  width: 18px;
+  height: 18px;
+  display: block;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+
+/* ===== Variables de color ===== */
+:root {
+  --ink: #0b4a63;
+  --muted: #5c7f90;
+  --sky: #4db8e8;
+  --sky-h: #38a8dc;
+  --line: #cfe6f1;
+  --link: #1d7fa8;
+  --bad: #b3261e;
+  --ok: #1b7a4b
+}
+
+
+/* ===== Base ===== */
+* {
+  box-sizing: border-box
+}
+
+html,
+body {
+  margin: 0;
+  background: #fff;
+  color: var(--ink);
+  font-family: "Segoe UI", system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 28px 16px
+}
+
+
+/* ===== Logo y tarjeta ===== */
+.logo {
+  width: 150px;
+  height: auto;
+  display: block;
+  margin: 0 auto 8px
+}
+
+.card {
+  width: 100%;
+  max-width: 400px;
+  background: #fff;
+  border: 1px solid #e3f1f8;
+  border-radius: 16px;
+  padding: 28px 26px;
+  box-shadow: 0 10px 30px rgba(11, 74, 99, .08)
+}
+
+h1 {
+  font-size: 1.35rem;
+  margin: 0 0 4px;
+  text-align: center
+}
+
+.sub {
+  margin: 0 0 20px;
+  text-align: center;
+  color: var(--muted);
+  font-size: .92rem
+}
+
+
+/* ===== Formulario ===== */
+label {
+  display: block;
+  font-size: .85rem;
+  font-weight: 600;
+  margin: 14px 0 6px
+}
+
+input {
+  width: 100%;
+  padding: 11px 12px;
+  font: inherit;
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: #fff
+}
+
+input:focus {
+  outline: 3px solid rgba(77, 184, 232, .4);
+  border-color: var(--sky)
+}
+
+.pw {
+  position: relative
+}
+
+.pw input {
+  padding-right: 64px
+}
+
+.eye {
+  position: absolute;
+  right: 6px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: 0;
+  color: var(--link);
+  font: inherit;
+  font-size: .82rem;
+  cursor: pointer;
+  padding: 6px 8px
+}
+
+
+/* ===== Botones ===== */
+.btn {
+  width: 100%;
+  margin-top: 20px;
+  padding: 12px;
+  border: 0;
+  border-radius: 10px;
+  background: var(--sky);
+  color: #06364d;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background .15s
+}
+
+.btn:hover {
+  background: var(--sky-h)
+}
+
+.btn:disabled {
+  opacity: .6;
+  cursor: wait
+}
+
+.btn:focus-visible,
+.eye:focus-visible,
+.lnk:focus-visible {
+  outline: 3px solid rgba(77, 184, 232, .6);
+  outline-offset: 2px
+}
+
+
+/* ===== Medidor, mensajes y enlaces ===== */
+.meter {
+  height: 6px;
+  border-radius: 4px;
+  background: #e6f2f8;
+  margin-top: 8px;
+  overflow: hidden
+}
+
+.meter i {
+  display: block;
+  height: 100%;
+  width: 0;
+  background: var(--bad);
+  transition: width .2s, background .2s
+}
+
+.hint {
+  font-size: .78rem;
+  color: var(--muted);
+  margin: 6px 0 0;
+  min-height: 1.1em
+}
+
+.msg {
+  margin-top: 14px;
+  font-size: .88rem;
+  text-align: center;
+  min-height: 1.2em
+}
+
+.msg.err {
+  color: var(--bad)
+}
+
+.msg.ok {
+  color: var(--ok)
+}
+
+.links {
+  margin-top: 18px;
+  padding-top: 16px;
+  border-top: 1px solid #e9f3f8;
+  text-align: center;
+  font-size: .88rem;
+  display: flex;
+  flex-direction: column;
+  gap: 8px
+}
+
+.lnk {
+  background: none;
+  border: 0;
+  padding: 0;
+  font: inherit;
+  color: var(--link);
+  cursor: pointer;
+  text-decoration: underline
+}
+
+
+/* ===== Extras ===== */
+.code {
+  margin: 16px 0;
+  padding: 14px;
+  border: 1px dashed var(--sky);
+  border-radius: 10px;
+  text-align: center;
+  font: 700 1.15rem ui-monospace, Consolas, monospace;
+  letter-spacing: .06em;
+  user-select: all
+}
+
+.note {
+  font-size: .84rem;
+  color: var(--muted);
+  line-height: 1.45
+}
+
+
+/* ===== Registro: pasos, errores y reglas de contraseña ===== */
+.steps {
+  display: flex;
+  gap: 6px;
+  justify-content: center;
+  margin: -8px 0 8px
+}
+
+.steps i {
+  width: 36px;
+  height: 5px;
+  border-radius: 3px;
+  background: #dcecf4
+}
+
+.steps i.on {
+  background: var(--sky)
+}
+
+.fe {
+  color: var(--bad);
+  font-size: .8rem;
+  margin: 4px 0 0
+}
+
+.rules {
+  list-style: none;
+  padding: 0;
+  margin: 8px 0 0;
+  font-size: .82rem;
+  color: var(--muted)
+}
+
+.rules li {
+  position: relative;
+  padding-left: 22px;
+  margin: 3px 0
+}
+
+.rules li::before {
+  content: "○";
+  position: absolute;
+  left: 2px
+}
+
+.rules li.ok {
+  color: var(--ok)
+}
+
+.rules li.ok::before {
+  content: "✓"
+}
+
+.rules li.no {
+  color: var(--bad)
+}
+
+.rules li.no::before {
+  content: "✗"
+}
+
+.rules li.wait::before {
+  content: "…"
+}
+
+.two {
+  display: flex;
+  gap: 10px
+}
+
+.two .btn {
+  margin-top: 20px
+}
+
+.btn.alt {
+  background: #fff;
+  border: 1px solid var(--line);
+  color: var(--ink)
+}
+
+.btn.alt:hover {
+  background: #eef7fb
+}
+
+[hidden] {
+  display: none !important
+}
+
+
+/* ===== Fondo de pantalla ===== */
+html {
+  height: 100%
+}
+
+body {
+  min-height: 100vh;
+  background-image: url("../img/fondo_pac.jpg");
+  background-repeat: no-repeat;
+  background-position: center center;
+  background-attachment: fixed;
+  /* la imagen no se mueve al hacer scroll */
+  background-size: cover;
+  /* cubre toda la pantalla sin deformarse, en cualquier resolución */
+}
+
+/* En celulares "fixed" da problemas de rendimiento/zoom; en pantallas chicas se ancla normal */
+@media (max-width:768px) {
+  body {
+    background-attachment: scroll
+  }
+}
+
+
+/* ===== Pie de página ===== */
+.lg-pie {
+  margin: 26px auto 0;
+  padding: 14px 16px 20px;
+  text-align: center;
+  font: 500 .78rem/1.5 "Segoe UI", system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif;
+  color: var(--ink, #0b3d52);
+  opacity: .72
+}
+
+.lg-pie b {
+  font-weight: 700
+}
+
+@media print {
+  .lg-pie {
+    opacity: 1
+  }
+}
+
+
+/* ===== Utilidades (antes estilos en línea del HTML) ===== */
+.lnk-bloque {
+  display: block;
+  margin: 14px auto 0
+}

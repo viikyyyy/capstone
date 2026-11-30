@@ -1,0 +1,23 @@
+# Credenciales locales (no subir)
+azure_local
+azure_local.py
+correo_local
+correo_local.py
+azure_local.py.ejemplo
+settings.py
+
+# Archivos de pacientes
+archivos_privados/
+
+# Entornos virtuales y cache de Python
+venv/
+.venv/
+__pycache__/
+*.pyc
+
+# Logs
+debug.log
+
+#comandos
+respaldo_automatico.py
+migrar_pdfs_azure.py

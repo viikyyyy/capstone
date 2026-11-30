@@ -1,0 +1,151 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Hospital Aquiles Miro | Administración</title>
+  <link rel="stylesheet" href="{% static 'core/lobby_admin.css' %}">
+</head>
+<body
+  data-api="{% url 'api_usuarios' %}"
+  data-login="{% url 'login_med' %}"
+  data-logout="{% url 'logout' %}"
+  data-ping="{% url 'ping' %}"
+  data-csrf="{{ csrf_token }}">
+
+<div class="wrap">
+  <header>
+    <img class="logo" alt="Hospital Aquiles Miro" src="{% static 'core/img/logo.webp' %}">
+    <div class="right">
+      <button class="ib pri" id="b-nuevo" aria-label="Nuevo usuario">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+        <span class="t">Nuevo usuario</span>
+      </button>
+      <div class="me">
+        <button class="ib avatar" id="b-perfil" aria-label="Perfil" aria-haspopup="true" aria-expanded="false">
+          <svg viewBox="0 0 24 24" fill="#4a7f95"><circle cx="12" cy="8" r="4.2"/><path d="M3.5 21c0-4.6 4-7 8.5-7s8.5 2.4 8.5 7z"/></svg>
+        </button>
+        <div class="menu" id="menu" hidden>
+          <div class="who"><b>{{ user.pnombre }} {{ user.apellidop }}</b><span>{{ user.get_rol_display }}</span></div>
+          <button id="b-salir">Cerrar sesión</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <label class="bar" for="q">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+    <input id="q" type="search" placeholder="Buscar por nombre, RUT, correo, rol o estado" autocomplete="off">
+  </label>
+
+  <h2>Gestión de usuarios</h2>
+  <p class="sub">Administra cuentas y asigna roles de acceso.</p>
+
+  <div class="tbar">
+    <div class="seg" id="filtros" role="group" aria-label="Filtrar por tipo de usuario">
+      <button data-f="todos" class="on">Todos</button>
+      <button data-f="pacientes">Pacientes</button>
+      <button data-f="personal">Personal</button>
+    </div>
+    <button class="ib sky" id="b-roles" title="Asigna a cada usuario el rol de la columna donde tiene permisos guardados">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 0 0-14.5-4M4 13a8 8 0 0 0 14.5 4M5 3v4h4M19 21v-4h-4"/></svg>
+      Actualizar roles
+    </button>
+  </div>
+
+  <div class="tw">
+    <div class="scroll">
+      <table>
+        <thead><tr><th>Nombre</th><th>RUT</th><th>Correo</th><th>Rol</th><th>Estado</th><th></th></tr></thead>
+        <tbody id="tabla"></tbody>
+      </table>
+    </div>
+    <div class="count foot">
+      <span id="conteo"></span>
+      <span class="pg" id="paginador" hidden>
+        <button type="button" class="ib" id="pg-ant">‹ Anterior</button>
+        <span id="pg-info"></span>
+        <button type="button" class="ib" id="pg-sig">Siguiente ›</button>
+      </span>
+    </div>
+  </div>
+
+  <div class="ph">
+    <div><h2>Permisos por rol</h2><p class="sub" id="perm-sub"></p></div>
+    <button class="ib" id="b-restablecer">Restablecer permisos</button>
+  </div>
+  <div class="tw perm">
+    <div class="scroll">
+      <table><thead id="perm-head"></thead><tbody id="perm-body"></tbody></table>
+    </div>
+  </div>
+  <div class="pbar">
+    <span class="note" id="perm-nota" role="status">Sin cambios pendientes</span>
+    <button class="ib" id="b-perm-cancelar" disabled>Cancelar</button>
+    <button class="ib sky" id="b-perm-guardar" disabled>Guardar cambios</button>
+  </div>
+</div>
+
+<div class="pop" id="pop" hidden></div>
+
+<dialog id="d-usuario">
+  <h3 id="u-titulo">Nuevo usuario</h3>
+  <form id="f-usuario" novalidate>
+    <div class="g2">
+      <div><label for="u-pn">Primer nombre</label><input id="u-pn" maxlength="60" autocomplete="off"></div>
+      <div><label for="u-sn">Segundo nombre (opcional)</label><input id="u-sn" maxlength="60" autocomplete="off"></div>
+      <div><label for="u-ap">Apellido paterno</label><input id="u-ap" maxlength="60" autocomplete="off"></div>
+      <div><label for="u-am">Apellido materno</label><input id="u-am" maxlength="60" autocomplete="off"></div>
+    </div>
+    <label for="u-rut">RUT</label>
+    <input id="u-rut" placeholder="12.345.678-5" maxlength="12" autocomplete="off">
+    <label for="u-correo">Correo electrónico</label>
+    <input id="u-correo" type="email" maxlength="120" autocomplete="off">
+    <label for="u-pw">Contraseña</label>
+    <input id="u-pw" type="password" maxlength="128" autocomplete="new-password">
+    <div class="hint" id="u-pw-ayuda"></div>
+    <label for="u-rol">Rol</label>
+    <select id="u-rol">
+      <option value="medico">Médico</option>
+      <option value="admin">Admin</option>
+      <option value="auditor">Auditor</option>
+      <option value="paciente">Paciente</option>
+    </select>
+    <label for="u-estado">Estado</label>
+    <select id="u-estado">
+      <option value="1">Activo</option>
+      <option value="0">Inactivo</option>
+    </select>
+    <div class="hint" id="u-borrador" hidden>
+      Se recuperó un borrador sin guardar (la contraseña nunca se guarda).
+      <button type="button" class="link" id="u-descartar">Descartar borrador</button>
+    </div>
+    <div class="err" id="u-error"></div>
+    <div class="row">
+      <button type="button" class="ib" data-close>Cancelar</button>
+      <button class="ib sky">Guardar</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="d-eliminar">
+  <h3>Eliminar usuario</h3>
+  <p class="muted" id="del-texto"></p>
+  <div class="err" id="del-error"></div>
+  <div class="row">
+    <button class="ib" data-close>Cancelar</button>
+    <button class="ib pri peligro" id="del-ok">Eliminar</button>
+  </div>
+</dialog>
+
+<div class="toast" id="toast" role="status"></div>
+
+<footer class="lg-pie" role="contentinfo">
+  © 2026 <b>SixVcompany</b> · Todos los derechos reservados<br>Cliente: <b>Hospital Aquiles Miro</b>
+</footer>
+
+<script src="{% static 'core/lobby_admin.js' %}"></script>
+</body>
+</html>

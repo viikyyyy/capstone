@@ -1,0 +1,205 @@
+{% load static %}
+<!-- login_pac.html · Portal de ingreso para pacientes -->
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <!-- 'self' agregado en img/style/script para permitir los archivos de /static -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; connect-src 'self' https://api.pwnedpasswords.com; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hospital Aquiles Miro | Acceso</title>
+
+  <!-- Estilos -->
+  <link rel="stylesheet" href="{% static 'css/login_pac.css' %}">
+</head>
+
+<!-- Django entrega aquí el token CSRF y las URLs que usa login_pac.js -->
+<body
+  data-csrf="{{ csrf_token }}"
+  data-url-registro="{% url 'api_registro_paciente' %}"
+  data-url-login="{% url 'login_pac' %}"
+  data-url-confirmar="{% url 'api_confirmar_correo' %}"
+  data-url-reenviar="{% url 'api_reenviar_codigo' %}"
+  data-url-recuperar="{% url 'api_recuperar' %}"
+  data-url-recuperar-confirmar="{% url 'api_recuperar_confirmar' %}">
+
+  <!-- ========== Logo ========== -->
+  <img class="logo" alt="Logo Hospital Aquiles Miro" src="{% static 'img/logo_hospital.webp' %}">
+
+  <main class="card">
+
+    <!-- ========== INICIO DE SESIÓN ========== -->
+    <section id="v-login">
+      <h3>¡Bienvenido! Usted se encuentra en el portal ingreso para pacientes</h3>
+      <h1>Iniciar sesión</h1>
+      <p class="sub">Accede a la plataforma de fichas clínicas</p>
+
+      <form id="f-login" novalidate autocomplete="on">
+        <label for="l-email">Correo electrónico o RUT</label>
+        <input id="l-email" type="text" autocomplete="username" maxlength="120" required>
+
+        <label for="l-pass">Contraseña</label>
+        <div class="pw">
+          <input id="l-pass" type="password" autocomplete="current-password" maxlength="128" required>
+          <button type="button" class="eye" data-eye="l-pass">Mostrar</button>
+        </div>
+
+        <button class="btn" type="submit">Ingresar</button>
+      </form>
+
+      <div class="links">
+        <span>¿No tienes cuenta? <button class="lnk" data-go="register">Regístrate</button></span>
+        <button class="lnk" data-go="forgot">¿Olvidaste tu contraseña?</button>
+      </div>
+    </section>
+
+    <!-- ========== REGISTRO ========== -->
+    <section id="v-register" hidden>
+      <h1>Crear cuenta</h1>
+      <p class="sub" id="r-step">Paso 1 de 2 · Tus datos</p>
+      <div class="steps"><i class="on"></i><i></i></div>
+
+      <form id="f-reg" novalidate>
+        <!-- Paso 1: datos personales -->
+        <div id="s1">
+          <label for="r-name">Nombre completo</label>
+          <input id="r-name" autocomplete="name" maxlength="80" placeholder="Ej: María González Rojas" aria-describedby="e-name">
+          <p class="hint">Si el hospital ya te tiene como paciente, usaremos el nombre de tu ficha.</p>
+          <p class="fe" id="e-name" role="alert"></p>
+
+          <label for="r-rut">RUT</label>
+          <input id="r-rut" placeholder="12.345.678-5" autocomplete="off" maxlength="12" aria-describedby="e-rut">
+          <p class="fe" id="e-rut" role="alert"></p>
+
+          <label for="r-fn">Fecha de nacimiento</label>
+          <input id="r-fn" type="date" autocomplete="bday" aria-describedby="e-fn">
+          <p class="hint">La usamos para comprobar que la ficha es tuya.</p>
+          <p class="fe" id="e-fn" role="alert"></p>
+
+          <label for="r-email">Correo electrónico</label>
+          <input id="r-email" type="email" autocomplete="email" maxlength="120" aria-describedby="e-email">
+          <p class="hint">Aquí recibirás avisos y el enlace para recuperar tu contraseña.</p>
+          <p class="fe" id="e-email" role="alert"></p>
+
+          <button class="btn" type="button" id="r-next">Continuar</button>
+        </div>
+
+        <!-- Paso 2: contraseña -->
+        <div id="s2" hidden>
+          <label for="r-pass">Crea tu contraseña</label>
+          <div class="pw">
+            <input id="r-pass" type="password" autocomplete="new-password" aria-describedby="pw-tip">
+            <button type="button" class="eye" data-eye="r-pass">Mostrar</button>
+          </div>
+          <div class="meter"><i id="meter"></i></div>
+          <p class="hint" id="pw-lvl"></p>
+
+          <ul class="rules" id="rules">
+            <li data-r="len">Entre 8 y 64 caracteres</li>
+            <li data-r="bad">No es común ni aparece en filtraciones conocidas</li>
+            <li data-r="seq">Sin secuencias ni repeticiones (123456, qwerty, aaaa)</li>
+            <li data-r="ctx">No contiene tu nombre, RUT, correo ni el nombre del hospital</li>
+          </ul>
+          <p class="hint" id="pw-tip">Consejo: usa una frase de 3 o 4 palabras que recuerdes. No necesitas mayúsculas ni símbolos: mientras más larga, más segura.</p>
+
+          <label for="r-pass2">Repite la contraseña</label>
+          <input id="r-pass2" type="password" autocomplete="new-password">
+          <p class="fe" id="e-pass2" role="alert"></p>
+
+          <div class="two">
+            <button class="btn alt" type="button" id="r-back">Atrás</button>
+            <button class="btn" type="submit">Crear cuenta</button>
+          </div>
+        </div>
+      </form>
+
+      <div class="links">
+        <span>¿Ya tienes cuenta? <button class="lnk" data-go="login">Inicia sesión</button></span>
+      </div>
+    </section>
+
+    <!-- ========== CONFIRMAR CORREO (al crear la cuenta) ========== -->
+    <section id="v-confirm" hidden>
+      <h1>Confirma tu correo</h1>
+      <p class="sub">Te enviamos un código de 6 dígitos a <b id="cf-mail"></b></p>
+
+      <form id="f-conf" novalidate>
+        <label for="cf-code">Código</label>
+        <input id="cf-code" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="123456">
+        <p class="hint">Vence en 10 minutos. Revisa también tu carpeta de spam.</p>
+        <button class="btn" type="submit">Confirmar y crear cuenta</button>
+      </form>
+
+      <div class="links">
+        <button class="lnk" id="cf-re" type="button">Reenviar código</button>
+      </div>
+    </section>
+
+    <!-- ========== RECUPERAR CONTRASEÑA (código por correo) ========== -->
+    <section id="v-forgot" hidden>
+      <h1>Recuperar contraseña</h1>
+      <p class="sub">Te enviaremos un código a tu correo</p>
+
+      <form id="f-forgot" novalidate>
+        <!-- Paso 1: correo -->
+        <div id="fg1">
+          <label for="f-email">Correo electrónico</label>
+          <input id="f-email" type="email" autocomplete="username" maxlength="120" required>
+          <button class="btn" type="submit">Enviar código</button>
+        </div>
+
+        <!-- Paso 2: código + nueva contraseña -->
+        <div id="fg2" hidden>
+          <label for="fg-code">Código de 6 dígitos</label>
+          <input id="fg-code" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="123456">
+
+          <label for="fg-pass">Nueva contraseña</label>
+          <div class="pw">
+            <input id="fg-pass" type="password" autocomplete="new-password">
+            <button type="button" class="eye" data-eye="fg-pass">Mostrar</button>
+          </div>
+          <p class="hint">Entre 8 y 64 caracteres. Una frase larga que recuerdes es lo más seguro.</p>
+
+          <label for="fg-pass2">Repite la contraseña</label>
+          <input id="fg-pass2" type="password" autocomplete="new-password">
+
+          <button class="btn" type="submit">Cambiar contraseña</button>
+          <button class="lnk lnk-bloque" id="fg-re" type="button">Reenviar código</button>
+        </div>
+      </form>
+
+      <div class="links">
+        <button class="lnk" data-go="login">Volver a iniciar sesión</button>
+      </div>
+    </section>
+
+    <!-- ========== CUENTA CREADA ========== -->
+    <section id="v-code" hidden>
+      <h1>¡Cuenta creada!</h1>
+      <p class="sub">Ya puedes iniciar sesión con tu correo y tu contraseña</p>
+      <button class="btn" data-go="login">Ir a iniciar sesión</button>
+    </section>
+
+    <div class="msg" id="msg" role="status" aria-live="polite"></div>
+  </main>
+
+  <!-- ========== Botón Volver ========== -->
+  <button class="opt opt-volver" data-rol="volver" data-href="{% url 'inicio' %}">
+    <span class="ic">
+      <!-- Icono de flecha para volver -->
+      <svg viewBox="0 0 24 24">
+        <line x1="19" y1="12" x2="5" y2="12"></line>
+        <polyline points="12 19 5 12 12 5"></polyline>
+      </svg>
+    </span>
+    <span class="txt"><strong>Volver</strong></span>
+  </button>
+
+  <!-- Scripts -->
+  <script src="{% static 'js/login_pac.js' %}"></script>
+
+  <!-- ========== Pie de página ========== -->
+  <footer class="lg-pie" role="contentinfo">© 2026 <b>SixVcompany</b> · Todos los derechos reservados<br>Cliente: <b>Hospital Aquiles Miro</b></footer>
+</body>
+</html>

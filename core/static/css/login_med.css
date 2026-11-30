@@ -1,0 +1,369 @@
+/* login_med.css · Hospital Aquiles Miro · LifeGuard B'UP */
+
+/* ===== Variables de color ===== */
+:root {
+  --ink: #0b4a63;
+  --muted: #5c7f90;
+  --sky: #4db8e8;
+  --sky-h: #38a8dc;
+  --line: #cfe6f1;
+  --link: #1d7fa8;
+  --bad: #b3261e;
+  --ok: #1b7a4b
+}
+
+
+/* ===== Base ===== */
+* {
+  box-sizing: border-box
+}
+
+html {
+  background: #fff
+}
+
+html,
+body {
+  margin: 0;
+  color: var(--ink);
+  font-family: "Segoe UI", system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif
+}
+
+body {
+  min-height: 100vh;
+  min-height: 100dvh;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 28px 16px
+}
+
+
+/* ===== Logo y tarjeta ===== */
+.logo {
+  width: 150px;
+  height: auto;
+  display: block;
+  margin: 0 auto 8px
+}
+
+.card {
+  width: 100%;
+  max-width: 400px;
+  background: #fff;
+  border: 1px solid #e3f1f8;
+  border-radius: 16px;
+  padding: 28px 26px;
+  box-shadow: 0 10px 30px rgba(11, 74, 99, .08)
+}
+
+h1 {
+  font-size: 1.35rem;
+  margin: 0 0 4px;
+  text-align: center
+}
+
+.sub {
+  margin: 0 0 20px;
+  text-align: center;
+  color: var(--muted);
+  font-size: .92rem
+}
+
+
+/* ===== Formulario ===== */
+label {
+  display: block;
+  font-size: .85rem;
+  font-weight: 600;
+  margin: 14px 0 6px
+}
+
+input {
+  width: 100%;
+  padding: 11px 12px;
+  font: inherit;
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: #fff
+}
+
+input:focus {
+  outline: 3px solid rgba(77, 184, 232, .4);
+  border-color: var(--sky)
+}
+
+.pw {
+  position: relative
+}
+
+.pw input {
+  padding-right: 64px
+}
+
+.eye {
+  position: absolute;
+  right: 6px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: 0;
+  color: var(--link);
+  font: inherit;
+  font-size: .82rem;
+  cursor: pointer;
+  padding: 6px 8px
+}
+
+
+/* ===== Botones ===== */
+.btn {
+  width: 100%;
+  margin-top: 20px;
+  padding: 12px;
+  border: 0;
+  border-radius: 10px;
+  background: var(--sky);
+  color: #06364d;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background .15s
+}
+
+.btn:hover {
+  background: var(--sky-h)
+}
+
+.btn:disabled {
+  opacity: .6;
+  cursor: wait
+}
+
+.btn:focus-visible,
+.eye:focus-visible,
+.lnk:focus-visible {
+  outline: 3px solid rgba(77, 184, 232, .6);
+  outline-offset: 2px
+}
+
+
+/* ===== Medidor, mensajes y enlaces ===== */
+.meter {
+  height: 6px;
+  border-radius: 4px;
+  background: #e6f2f8;
+  margin-top: 8px;
+  overflow: hidden
+}
+
+.meter i {
+  display: block;
+  height: 100%;
+  width: 0;
+  background: var(--bad);
+  transition: width .2s, background .2s
+}
+
+.hint {
+  font-size: .78rem;
+  color: var(--muted);
+  margin: 6px 0 0;
+  min-height: 1.1em
+}
+
+.msg {
+  margin-top: 14px;
+  font-size: .88rem;
+  text-align: center;
+  min-height: 1.2em
+}
+
+.msg.err {
+  color: var(--bad)
+}
+
+.msg.ok {
+  color: var(--ok)
+}
+
+.links {
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px solid #e9f3f8;
+  text-align: center;
+  font-size: .88rem;
+  display: flex;
+  flex-direction: column;
+  gap: 8px
+}
+
+.lnk,
+.lnk {
+  background: none;
+  border: 0;
+  padding: 0;
+  font: inherit;
+  color: var(--link);
+  cursor: pointer;
+  text-decoration: underline
+}
+
+
+/* ===== Extras ===== */
+.code {
+  margin: 16px 0;
+  padding: 14px;
+  border: 1px dashed var(--sky);
+  border-radius: 10px;
+  text-align: center;
+  font: 700 1.15rem ui-monospace, Consolas, monospace;
+  letter-spacing: .06em;
+  user-select: all
+}
+
+.note {
+  font-size: .84rem;
+  color: var(--muted);
+  line-height: 1.45
+}
+
+[hidden] {
+  display: none !important
+}
+
+
+/* ===== Fondo de pantalla ===== */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: url("../img/fondo_med.webp") center center/cover no-repeat;
+  pointer-events: none
+}
+
+@media (max-aspect-ratio:1/1) {
+  body::before {
+    background-position: center top
+  }
+}
+
+.card {
+  backdrop-filter: blur(2px)
+}
+
+
+/* ===== Botón Volver ===== */
+.back {
+  position: absolute;
+  top: max(16px, env(safe-area-inset-top));
+  left: 16px;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  height: 38px;
+  padding: 0 18px 0 14px;
+  border: 1px solid #e3e8ec;
+  border-radius: 8px;
+  background: #fff;
+  color: #111;
+  font-weight: 700;
+  font-size: .9rem;
+  text-decoration: none;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, .12);
+  transition: background .15s
+}
+
+.back:hover {
+  background: #f3f6f8
+}
+
+.back:focus-visible {
+  outline: 3px solid rgba(77, 184, 232, .6);
+  outline-offset: 2px
+}
+
+.back svg {
+  width: 16px;
+  height: 16px
+}
+
+
+/* ===== Ajustes de la tarjeta ===== */
+.welcome {
+  margin: 0 0 22px;
+  font-size: 1.08rem;
+  line-height: 1.35;
+  font-weight: 700;
+  text-align: left
+}
+
+.card h1 {
+  margin-top: 6px
+}
+
+input::placeholder {
+  color: #7b8f99
+}
+
+.card {
+  padding: 46px 26px 38px
+}
+
+.err-list p {
+  margin: 12px 0 0;
+  color: var(--bad);
+  font-size: .88rem;
+  text-align: center
+}
+
+[hidden] {
+  display: none !important
+}
+
+.msg {
+  margin-top: 14px;
+  font-size: .88rem;
+  text-align: center;
+  min-height: 1.2em
+}
+
+.msg.err {
+  color: var(--bad)
+}
+
+.msg.ok {
+  color: #1b7a4b
+}
+
+
+/* ===== Pie de página ===== */
+.lg-pie {
+  margin: 26px auto 0;
+  padding: 14px 16px 20px;
+  text-align: center;
+  font: 500 .78rem/1.5 "Segoe UI", system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif;
+  color: var(--ink, #0b3d52);
+  opacity: .72
+}
+
+.lg-pie b {
+  font-weight: 700
+}
+
+@media print {
+  .lg-pie {
+    opacity: 1
+  }
+}
+
+
+/* ===== Utilidades (antes estilos en línea del HTML) ===== */
+.lnk-bloque {
+  display: block;
+  margin: 14px auto 0
+}

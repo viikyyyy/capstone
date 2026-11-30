@@ -1,0 +1,20 @@
+/* Se carga después de lobby_admin.css: aquí va solo lo propio del auditor */
+
+/* Tipos de acción */
+.pill.acceso { background: #dcf5e6; color: #17794a; }
+.pill.modificacion { background: #fde3e1; color: #b3261e; }
+.pill.exportacion { background: #fff0d1; color: #9a6200; }
+.pill.creacion { background: #e1f3fa; color: #0f6f8c; }
+.pill.eliminacion { background: #b3261e; color: #fff; }
+
+.rl { display: block; color: var(--muted); font-size: .78rem; margin-top: 2px; }
+.mono { font-variant-numeric: tabular-nums; color: var(--muted); }
+
+/* Con 7 filtros los botones deben poder saltar de línea */
+.seg { flex-wrap: wrap; gap: 2px; }
+
+/* Diálogo de respaldo */
+table.compacta { min-width: 0; }
+.row.sep { margin-top: 10px; }
+.sub.suelto { margin: 10px 0 0; }
+.err.ok { color: #17794a; }

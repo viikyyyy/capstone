@@ -1,0 +1,147 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Hospital Aquiles Miro | Portal médico</title>
+  <link rel="stylesheet" href="{% static 'core/lobby_medico.css' %}">
+</head>
+<body
+  data-api="{% url 'api_pacientes' %}"
+  data-login="{% url 'login_med' %}"
+  data-logout="{% url 'logout' %}"
+  data-ping="{% url 'ping' %}"
+  data-csrf="{{ csrf_token }}">
+
+<div class="wrap">
+  <header>
+    <div>
+      <img class="logo" alt="Hospital Aquiles Miro" src="{% static 'core/img/logo.webp' %}">
+      <div class="tools">
+        <button class="ib" id="b-buscar" aria-label="Buscar paciente" aria-expanded="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+          <span>Buscar</span>
+        </button>
+        <div class="search" id="caja-busqueda">
+          <input id="q" type="search" placeholder="Nombre, RUT o diagnóstico" aria-label="Buscar en la tabla" autocomplete="off">
+        </div>
+        <button class="ib pri" id="b-ficha" aria-label="Agregar ficha">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg>
+          <span>Agregar ficha</span>
+        </button>
+        <button class="ib pri" id="b-paciente" aria-label="Agregar paciente">
+          <svg viewBox="0 0 24 24" fill="currentColor"><circle cx="10" cy="8" r="4"/><path d="M2 20c0-4 3.5-6 8-6s8 2 8 6z"/><path d="M19 5v6M16 8h6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          <span>Agregar paciente</span>
+        </button>
+      </div>
+    </div>
+    <div class="me">
+      <button class="ib avatar" id="b-perfil" aria-label="Perfil" aria-haspopup="true" aria-expanded="false">
+        <svg viewBox="0 0 24 24" fill="#4a7f95"><circle cx="12" cy="8" r="4.2"/><path d="M3.5 21c0-4.6 4-7 8.5-7s8.5 2.4 8.5 7z"/></svg>
+      </button>
+      <div class="menu" id="menu" hidden>
+        <div class="who"><b>Dr. {{ user.pnombre }} {{ user.apellidop }}</b></div>
+        <button id="b-salir">Cerrar sesión</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="top">
+    <div>
+      <h1>Mis pacientes</h1>
+      <p class="sub">Haz clic en un paciente para ver o completar su ficha (motivo, tratamiento, observaciones y archivos). Usa la lupa para filtrar la tabla.</p>
+    </div>
+    <button class="ib" id="b-actualizar" aria-label="Actualizar tabla" title="Actualizar tabla">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 0 0-14.5-4M4 13a8 8 0 0 0 14.5 4M5 3v4h4M19 21v-4h-4"/></svg>
+      <span>Actualizar</span>
+    </button>
+  </div>
+
+  <div class="tw">
+    <div class="scroll">
+      <table>
+        <thead>
+          <tr><th>Paciente</th><th>Nacimiento</th><th>Previsión</th><th>Teléfono</th><th>Fecha visita</th><th>Motivo</th><th>Diagnóstico</th><th></th></tr>
+        </thead>
+        <tbody id="tabla"><tr><td colspan="8" class="empty">Cargando pacientes…</td></tr></tbody>
+      </table>
+    </div>
+    <div class="count" id="conteo"></div>
+  </div>
+</div>
+
+<dialog id="d-paciente">
+  <h2>Agregar paciente</h2>
+  <div class="draft" id="dr-n" hidden><span>Se recuperaron cambios sin guardar.</span><button type="button" id="dx-n">Descartar</button></div>
+  <form id="f-paciente" novalidate>
+    <div id="pf-n"></div>
+    <div class="hint">El RUT se formatea solo (XX.XXX.XXX-X).</div>
+    <div class="err" id="e-pac"></div>
+    <div class="row">
+      <button type="button" class="ib" data-close>Cancelar</button>
+      <button class="ib pri">Guardar paciente</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="d-edicion">
+  <h2>Editar ficha</h2>
+  <div class="draft" id="dr-e" hidden><span>Se recuperaron cambios sin guardar.</span><button type="button" id="dx-e">Descartar</button></div>
+  <form id="f-edicion" novalidate>
+    <div id="pf-e"></div>
+    <div class="g2">
+      <div><label for="e-d">Fecha de visita</label><input id="e-d" type="date"></div>
+      <div><label for="e-m">Motivo de consulta</label><input id="e-m" maxlength="500"></div>
+    </div>
+    <label for="e-x">Diagnóstico</label><input id="e-x" maxlength="100">
+    <label for="e-t">Tratamiento</label><textarea id="e-t" maxlength="1000"></textarea>
+    <label for="e-o">Observaciones</label><textarea id="e-o" maxlength="1000"></textarea>
+    <label>Archivos adjuntos</label>
+    <button type="button" class="ib" id="e-fbtn">Seleccionar archivos</button>
+    <input id="e-file" type="file" multiple hidden accept=".pdf,.png,.jpg,.jpeg,.webp,.doc,.docx,.txt">
+    <div class="hint">PDF, imágenes, Word o texto · máx. 10 MB c/u. Se guardan al presionar «Guardar ficha».</div>
+    <ul class="fl" id="e-fl"></ul>
+    <div class="err" id="e-err"></div>
+    <div class="row">
+      <button type="button" class="ib" data-close>Cancelar</button>
+      <button class="ib pri">Guardar ficha</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="d-ficha">
+  <h2>Agregar ficha</h2>
+  <div class="draft" id="dr-f" hidden><span>Se recuperaron cambios sin guardar.</span><button type="button" id="dx-f">Descartar</button></div>
+  <form id="f-ficha" novalidate>
+    <label for="f-p">Paciente</label><select id="f-p"></select>
+    <div class="g2">
+      <div><label for="f-d">Fecha de visita</label><input id="f-d" type="date"></div>
+      <div><label for="f-m">Motivo de consulta</label><input id="f-m" maxlength="500"></div>
+    </div>
+    <label for="f-x">Diagnóstico</label><input id="f-x" maxlength="100">
+    <label for="f-t">Tratamiento</label><textarea id="f-t" maxlength="1000"></textarea>
+    <label for="f-o">Observaciones</label><textarea id="f-o" maxlength="1000"></textarea>
+    <label>Archivos adjuntos</label>
+    <button type="button" class="ib" id="f-fbtn">Seleccionar archivos</button>
+    <input id="f-file" type="file" multiple hidden accept=".pdf,.png,.jpg,.jpeg,.webp,.doc,.docx,.txt">
+    <div class="hint">PDF, imágenes, Word o texto · máx. 10 MB c/u. Se guardan al presionar «Guardar ficha».</div>
+    <ul class="fl" id="f-fl"></ul>
+    <div class="err" id="e-ficha"></div>
+    <div class="row">
+      <button type="button" class="ib" data-close>Cancelar</button>
+      <button class="ib pri">Guardar ficha</button>
+    </div>
+  </form>
+</dialog>
+
+<div class="toast" id="toast" role="status"></div>
+
+<footer class="lg-pie" role="contentinfo">
+  © 2026 <b>SixVcompany</b> · Todos los derechos reservados<br>Cliente: <b>Hospital Aquiles Miro</b>
+</footer>
+
+<script src="{% static 'core/lobby_medico.js' %}"></script>
+</body>
+</html>

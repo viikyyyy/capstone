@@ -1,0 +1,108 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Hospital Aquiles Miro | Auditoría</title>
+  <link rel="stylesheet" href="{% static 'core/lobby_admin.css' %}">
+  <link rel="stylesheet" href="{% static 'core/lobby_auditor.css' %}">
+</head>
+<body
+  data-api="{% url 'api_auditoria' %}"
+  data-respaldo="{% url 'api_respaldo' %}"
+  data-respaldo-probar="{% url 'api_respaldo_probar' %}"
+  data-login="{% url 'login_med' %}"
+  data-logout="{% url 'logout' %}"
+  data-ping="{% url 'ping' %}"
+  data-csrf="{{ csrf_token }}">
+
+<div class="wrap">
+  <header>
+    <img class="logo" alt="Hospital Aquiles Miro" src="{% static 'core/img/logo.webp' %}">
+    <div class="right">
+      <button class="ib sky" id="b-respaldo" aria-label="Respaldo en Azure">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18a4.5 4.5 0 0 1-.6-8.96A6 6 0 0 1 18 8.5a4.75 4.75 0 0 1-.5 9.5H7z"/><path d="M12 16V10m0 0l-3 3m3-3l3 3"/></svg>
+        <span class="t">Respaldo</span>
+      </button>
+      <button class="ib" id="b-exportar" aria-label="Exportar registro">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 21h16"/></svg>
+        <span class="t">Exportar</span>
+      </button>
+      <div class="me">
+        <button class="ib avatar" id="b-perfil" aria-label="Perfil" aria-haspopup="true" aria-expanded="false">
+          <svg viewBox="0 0 24 24" fill="#4a7f95"><circle cx="12" cy="8" r="4.2"/><path d="M3.5 21c0-4.6 4-7 8.5-7s8.5 2.4 8.5 7z"/></svg>
+        </button>
+        <div class="menu" id="menu" hidden>
+          <div class="who"><b>{{ user.pnombre }} {{ user.apellidop }}</b><span>{{ user.get_rol_display }}</span></div>
+          <button id="b-salir">Cerrar sesión</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <label class="bar" for="q">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+    <input id="q" type="search" placeholder="Buscar ficha, usuario..." autocomplete="off">
+  </label>
+
+  <h2>Vista auditor — registro de auditoría</h2>
+  <p class="sub">Revisa accesos, modificaciones y exportaciones registradas en el sistema.</p>
+
+  <div class="tbar">
+    <div class="seg" id="filtros" role="group" aria-label="Filtrar por tipo de acción">
+      <button data-f="todos" class="on">Todos</button>
+      <button data-f="acceso">Accesos</button>
+      <button data-f="creacion">Creaciones</button>
+      <button data-f="modificacion">Modificaciones</button>
+      <button data-f="eliminacion">Eliminaciones</button>
+      <button data-f="exportacion">Exportaciones</button>
+      <button data-f="24h">Últimas 24h</button>
+    </div>
+  </div>
+
+  <div class="tw">
+    <div class="scroll">
+      <table>
+        <thead>
+          <tr><th>Usuario</th><th>Acción</th><th>Ficha / Registro</th><th>Fecha y hora</th><th>Origen (IP)</th></tr>
+        </thead>
+        <tbody id="tabla"></tbody>
+      </table>
+    </div>
+    <div class="count foot">
+      <span id="conteo"></span>
+      <span class="pg" id="paginador" hidden>
+        <button type="button" class="ib" id="pg-ant">‹ Anterior</button>
+        <span id="pg-info"></span>
+        <button type="button" class="ib" id="pg-sig">Siguiente ›</button>
+      </span>
+    </div>
+  </div>
+</div>
+
+<dialog id="d-respaldo">
+  <h3>Respaldo en Azure SQL</h3>
+  <p class="sub" id="rs-info">Cargando…</p>
+  <div class="scroll">
+    <table class="compacta">
+      <thead><tr><th>Inicio</th><th>Estado</th><th>Detalle</th></tr></thead>
+      <tbody id="rs-tabla"></tbody>
+    </table>
+  </div>
+  <div class="err" id="rs-msg" role="status"></div>
+  <p class="sub suelto" id="rs-auto"></p>
+  <div class="row"><button type="button" class="ib" id="rs-probar">Probar conexión</button></div>
+  <div class="row sep"><button type="button" class="ib" data-close>Cerrar</button></div>
+</dialog>
+
+<div class="toast" id="toast" role="status"></div>
+
+<footer class="lg-pie" role="contentinfo">
+  © 2026 <b>SixVcompany</b> · Todos los derechos reservados<br>Cliente: <b>Hospital Aquiles Miro</b>
+</footer>
+
+<script src="{% static 'core/lobby_auditor.js' %}"></script>
+</body>
+</html>

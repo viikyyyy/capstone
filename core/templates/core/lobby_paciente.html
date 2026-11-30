@@ -1,0 +1,63 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Hospital Aquiles Miro | Mi portal</title>
+  <link rel="stylesheet" href="{% static 'core/lobby_paciente.css' %}">
+</head>
+<body
+  data-resumen="{% url 'api_mi_resumen' %}"
+  data-perfil="{% url 'api_mi_perfil' %}"
+  data-login="{% url 'login_pac' %}"
+  data-logout="{% url 'logout' %}"
+  data-ping="{% url 'ping' %}"
+  data-csrf="{{ csrf_token }}">
+
+<div class="wrap">
+  <header>
+    <img class="logo" alt="Hospital Aquiles Miro" src="{% static 'core/img/logo.webp' %}">
+    <button class="ib avatar" id="b-perfil" aria-label="Editar perfil">
+      <svg viewBox="0 0 24 24" fill="#4a7f95"><circle cx="12" cy="8" r="4.2"/><path d="M3.5 21c0-4.6 4-7 8.5-7s8.5 2.4 8.5 7z"/></svg>
+    </button>
+  </header>
+
+  <div class="top">
+    <h1 id="saludo">Hola, bienvenido/a</h1>
+    <p class="sub" id="subtitulo">Cargando tu información…</p>
+  </div>
+
+  <div class="stack">
+    <section class="panel" aria-labelledby="t-datos"><h2 id="t-datos">Mis datos</h2><dl id="datos"></dl></section>
+    <section class="panel" aria-labelledby="t-fichas"><h2 id="t-fichas">Mis fichas y resultados</h2><div id="lista-fichas"></div></section>
+    <section class="panel" aria-labelledby="t-arch"><h2 id="t-arch">Exámenes e imágenes</h2><div id="lista-archivos"></div></section>
+  </div>
+</div>
+
+<dialog id="d-perfil">
+  <h3>Mi perfil</h3>
+  <form id="f-perfil" novalidate>
+    <div class="lbl">Nombre</div>
+    <div class="nombre" id="p-nombre"></div>
+    <label for="p-correo">Correo electrónico</label>
+    <input id="p-correo" type="email" maxlength="120" autocomplete="email">
+    <label for="p-fono">Teléfono</label>
+    <input id="p-fono" type="tel" inputmode="tel" maxlength="13" placeholder="+56912345678" autocomplete="tel">
+    <p class="err" id="p-error" role="alert"></p>
+    <div class="row">
+      <button type="button" class="ib" data-close>Cancelar</button>
+      <button class="ib sky">Guardar cambios</button>
+    </div>
+    <button type="button" class="ib out" id="b-salir">Cerrar sesión</button>
+  </form>
+</dialog>
+
+<footer class="lg-pie" role="contentinfo">
+  © 2026 <b>SixVcompany</b> · Todos los derechos reservados<br>Cliente: <b>Hospital Aquiles Miro</b>
+</footer>
+
+<script src="{% static 'core/lobby_paciente.js' %}"></script>
+</body>
+</html>
